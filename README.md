@@ -4,7 +4,7 @@ Static showcase site for the Talent vertical of Solo Empire. It shows positionin
 testing only: one home page and one service page, built from data in `lib/`.
 
 - Visual world: Editorial talent dossier
-- Vercel project: `solo-agency-talent` (live: https://solo-agency-talent.vercel.app, deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`)
+- Vercel project: `solo-agency-talent` (live: https://solo-agency-talent.vercel.app, Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/technical-recruitment-pilot/`
 - Commercial status: `incubating` / P0 (กำลังเปิดรอบ validation)
 - No database, authentication, API, payment, lead form or customer data.
