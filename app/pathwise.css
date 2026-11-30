@@ -128,3 +128,4 @@
 .pseo-privacy ul{padding-left:22px}
 /* Motion waits for the pause control (components/motion-toggle.tsx sets data-motion-ready). */
 .p:not([data-motion-ready]) *,.p:not([data-motion-ready]) *::before,.p:not([data-motion-ready]) *::after{animation-play-state:paused!important}
+.p:not([data-motion-ready]) .pw-motion{visibility:hidden}

@@ -174,7 +174,8 @@ export default function HomePage() {
         </section>
 
         <section id="pilot" style={{ background: '#efe2d2' }}>
-          <div className="wrap" style={{ ...twoCol, paddingTop: 88, paddingBottom: 88, gap: 40 }}>
+          <p className="wrap" style={{ margin: 0, paddingTop: 40, fontWeight: 700, color: '#7d3818' }}>สถานะ: โครงการนำร่องกำลังเตรียมเปิด ยังไม่รับคำขอหรือข้อมูลผู้สมัคร</p>
+          <div className="wrap" style={{ ...twoCol, paddingTop: 48, paddingBottom: 88, gap: 40 }}>
             <blockquote className="serif" style={{ margin: 0, fontSize: 'clamp(28px,3.4cqi,44px)', lineHeight: 1.35, fontStyle: 'italic' }}>“พูดตรง ๆ Pathwise ยังใหม่ สิ่งที่เราเสนอคือขอบเขตชัด เกณฑ์ชัด และรายงานผลแบบเปิดเผยทุกสัปดาห์”</blockquote>
             <ul style={{ margin: 0, padding: 28, listStyle: 'none', background: '#fffaf4', borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 14 }}>
               {pilotTerms.map((term) => <li key={term} style={{ display: 'flex', gap: 12 }}><span style={{ color: '#a2481f' }} aria-hidden="true">●</span>{term}</li>)}
