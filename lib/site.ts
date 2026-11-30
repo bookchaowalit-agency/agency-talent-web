@@ -4,7 +4,7 @@ export const site = {
   "name": "Pathwise Talent",
   "thaiName": "Specialist technical search",
   "buyer": "CEO, CHRO และ hiring manager",
-  "promise": "วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV",
+  "promise": "วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV (โครงการนำร่อง กำลังเตรียมเปิด)",
   "problem": "ทีมต้องตัดสินใจเรื่องตำแหน่งสำคัญจาก CV ที่ให้หลักฐานความสามารถจริงไม่พอ",
   "offer": "Specialist technical search pilot",
   "offerDetail": "role scorecard, consented shortlist 5–8 ราย และ evidence pack สำหรับ interview handoff",

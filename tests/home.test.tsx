@@ -46,7 +46,7 @@ describe('home page', () => {
   it('lists the three roles as static text; the marquee is decoration only', () => {
     const html = renderToString(<HomePage />);
     const list = html.match(/<ul class="wrap pw-role-list">([\s\S]*?)<\/ul>/)?.[1] ?? '';
-    for (const role of ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer']) expect(list).toContain(`<li>${role}</li>`);
+    for (const role of ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer']) expect(list).toContain(`<li lang="en">${role}</li>`);
     expect(html).toMatch(/<div class="roles" aria-hidden="true">/);
   });
 
