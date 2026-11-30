@@ -6,27 +6,33 @@ import { siteConfig, socialImage } from '@/lib/site-config';
 import './design-floor/tokens.css';
 import './globals.css';
 import './ux-floor.css';
+import './pathwise.css';
 
-const notoSansThai = localFont({
+// Pathwise Talent type: Fraunces (Latin display serif) and Anuphan (Thai + Latin sans), all local OFL files from
+// @fontsource-variable 5.3.0 (app/fonts/README.md). No Google Fonts request at build or run time.
+const fraunces = localFont({
   src: [
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/Fraunces-Latin-Variable.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/Fraunces-Latin-Italic-Variable.woff2', weight: '100 900', style: 'italic' },
   ],
-  variable: '--font-sans-thai',
-  display: 'swap',
-});
-
-const notoSerifThai = localFont({
-  src: [
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '700', style: 'normal' },
-  ],
-  variable: '--font-serif-thai',
+  variable: '--font-fraunces',
   display: 'swap',
   adjustFontFallback: 'Times New Roman',
+});
+
+// Anuphan ships one file per script, so each is its own family; the CSS stacks Latin first, then Thai.
+const anuphanLatin = localFont({
+  src: [{ path: './fonts/Anuphan-Latin-Variable.woff2', weight: '100 700', style: 'normal' }],
+  variable: '--font-anuphan-latin',
+  display: 'swap',
+  declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' }],
+});
+
+const anuphanThai = localFont({
+  src: [{ path: './fonts/Anuphan-Thai-Variable.woff2', weight: '100 700', style: 'normal' }],
+  variable: '--font-anuphan-thai',
+  display: 'swap',
+  declarations: [{ prop: 'unicode-range', value: 'U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC' }],
 });
 
 export const metadata: Metadata = {
@@ -41,5 +47,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="th" className={`${notoSansThai.variable} ${notoSerifThai.variable}`}><body><a className="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>{children}</body></html>;
+  return <html lang="th" className={`${fraunces.variable} ${anuphanLatin.variable} ${anuphanThai.variable}`}><body><a className="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>{children}</body></html>;
 }

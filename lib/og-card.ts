@@ -9,7 +9,7 @@ type Site = typeof SiteModule.site;
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
 /** Bump when the card's layout changes, so every committed public/og.png must be redrawn. */
-export const OG_CARD_VERSION = 1;
+export const OG_CARD_VERSION = 2;
 
 /**
  * Everything the committed card depends on: layout version, title, world, scope, colours and the site's domain.
@@ -37,7 +37,7 @@ export function ogCard(site: Site): ReactElement {
         color: colors.ink,
       },
     },
-    h("div", { style: { display: "flex", fontSize: 26, letterSpacing: 8, color: colors.accent } }, "BOOKCHAOWALIT AGENCY"),
+    h("div", { style: { display: "flex", fontSize: 26, letterSpacing: 8, color: colors.accent } }, "TALENT SEARCH AGENCY"),
     h(
       "div",
       { style: { display: "flex", flexDirection: "column" } },

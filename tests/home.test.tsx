@@ -3,39 +3,65 @@ import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/page';
 import NotFound from '@/app/not-found';
 import ServicesPage from '@/app/services/page';
+import PrivacyPage from '@/app/privacy/page';
 import { PseoLandingPage } from '@/components/pseo-page';
 import { pseoService } from '@/lib/pseo';
-import { readinessCopy } from '@/lib/readiness';
-import { site } from '@/lib/site';
 
 // renderToString escapes text, so data copy such as "R&D" appears as "R&amp;D".
 const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 describe('home page', () => {
-  it('renders the promise, scope, readiness and the no-intake notice', () => {
+  const text = (html: string) => html.replace(/<[^>]*>/g, '');
+
+  it('renders the Pathwise Talent brand and none of the old group brand', () => {
     const html = renderToString(<HomePage />);
-    expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
-    for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
-    expect(html).toContain(esc(readinessCopy(site.status).label));
-    expect(html).toContain('ยังไม่มี lead form หรือการรับข้อมูลลูกค้า');
-    expect(html).toContain('no client claims');
+    expect(text(html)).toContain('Pathwise');
+    expect(text(html)).toContain('หาคนที่ใช่');
+    for (const old of [/Solo Empire/i, /bookchaowalit/i, /agency hub/i]) expect(html).not.toMatch(old);
   });
 
-  it('lets screen readers read the Role scorecard example (only its decoration is hidden)', () => {
+  it('renders the approach, evidence pack, roles, pilot and contact sections', () => {
     const html = renderToString(<HomePage />);
-    const art = html.match(/<div class="artifact artifact-editorial"[^>]*>/)?.[0] ?? '';
-    expect(art).not.toContain('aria-hidden');
-    expect(art).toContain('aria-label="ตัวอย่าง Role scorecard"');
-    const list = html.match(/<ol class="editorial-rows"[^>]*>([\s\S]*?)<\/ol>/);
-    expect(list?.[0]).not.toContain('aria-hidden');
-    expect(list?.[1].replace(/<[^>]*>/g, '|')).toContain('ผลลัพธ์ที่ role ต้องส่ง');
+    for (const id of ['top', 'approach', 'roles', 'pilot', 'status', 'main-content']) expect(html).toContain(`id="${id}"`);
+    for (const copy of ['Scorecard ของตำแหน่ง', 'Shortlist 5–8 คน', 'Evidence pack', 'Senior Backend Engineer', 'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น']) expect(text(html)).toContain(copy);
   });
 
-  it('links twice to the pre-rendered service page and has no form', () => {
+  it('labels the sample visuals as samples and keeps the owner placeholders', () => {
+    const html = renderToString(<HomePage />);
+    expect(text(html)).toContain('ตัวอย่าง');
+    expect(text(html)).toContain('ภาพประกอบเป็นตัวอย่าง ไม่ใช่ข้อมูลผู้สมัครจริง');
+    // No owner placeholder text ships.
+    expect(text(html)).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
+  });
+
+  it('promises no call while intake is closed: every call to action leads to the pilot terms', () => {
+    const html = renderToString(<HomePage />);
+    expect(text(html)).toContain('ยังไม่รับคำขอหรือข้อมูลผู้สมัคร');
+    expect(text(html)).not.toMatch(/คุยเรื่องตำแหน่ง|30 นาที|\[CONTACT EMAIL\]/);
+    for (const cta of html.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? []) expect(cta).toContain('href="#pilot"');
+    // No link that only jumps to the top of the page pretending to be a policy document.
+    expect(html).not.toMatch(/href="\/?#top">(?!<)/);
+  });
+
+  it('lists the three roles as static text; the marquee is decoration only', () => {
+    const html = renderToString(<HomePage />);
+    const list = html.match(/<ul class="wrap pw-role-list">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+    for (const role of ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer']) expect(list).toContain(`<li>${role}</li>`);
+    expect(html).toMatch(/<div class="roles" aria-hidden="true">/);
+  });
+
+  it('renders a visible pause button for the looping animations (WCAG 2.2.2)', () => {
+    const html = renderToString(<HomePage />);
+    expect(html).toMatch(/<button type="button" class="pw-motion" aria-pressed="false">/);
+    expect(text(html)).toContain('หยุดภาพเคลื่อนไหว');
+  });
+
+  it('links once to the pre-rendered service page and collects nothing', () => {
     const html = renderToString(<HomePage />);
     // next/link adds the trailing slash (trailingSlash: true) only inside a Next build.
-    expect(html.match(new RegExp(`href="/services/${pseoService.slug}/?"`, 'g'))).toHaveLength(2);
-    expect(html).not.toMatch(/<form/);
+    expect(html.match(new RegExp(`href="/services/${pseoService.slug}/?"`, 'g'))).toHaveLength(1);
+    expect(html).not.toMatch(/<form|<input|<textarea/);
+    expect(html).not.toMatch(/href="mailto:/);
   });
 });
 
@@ -59,5 +85,19 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+  });
+});
+
+describe('privacy page', () => {
+  it('states what error reports carry and what lib/sentry.ts strips, with no form and no placeholder', () => {
+    const html = renderToString(<PrivacyPage />);
+    const text = html.replace(/<[^>]*>/g, '');
+    for (const copy of ['ไม่มีฟอร์ม', 'Sentry', 'header และ cookie', 'breadcrumbs', 'query string', 'sendDefaultPii']) expect(text).toContain(copy);
+    expect(html).not.toMatch(/<form|<input|href="mailto:|\[LEGAL ENTITY\]/);
+  });
+
+  it('is linked from the footer of every page', () => {
+    expect(renderToString(<HomePage />)).toMatch(/href="\/privacy\/?">ความเป็นส่วนตัว<\/a>/);
+    expect(renderToString(<PrivacyPage />)).toMatch(/href="\/privacy\/?">ความเป็นส่วนตัว<\/a>/);
   });
 });

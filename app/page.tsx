@@ -1,112 +1,196 @@
-import Link from 'next/link';
-import { pseoService } from '@/lib/pseo';
-import { LangText } from '@/components/lang-text';
-import SiteLinks, { portfolioHref } from '@/components/site-links';
-import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
-import { site } from '@/lib/site';
+import { MotionToggle } from '@/components/motion-toggle';
+import { PathwiseFooter, PathwiseHeader } from '@/components/pathwise-chrome';
 
-function Artifact() {
-  const labels = site.scope.slice(0, 4);
+// Pathwise Talent home, ported from the approved canvas design (Pathwise-Home). Styles: app/pathwise.css.
+// Public-safe: sample visuals are labelled ตัวอย่าง, no candidate data, no form, no lead collection.
+// Intake is closed until the readiness gate opens (lib/pseo.ts readiness), so no call to action promises a call:
+// they lead to the pilot terms. No placeholder text ships.
 
-  switch (site.design.motif as string) {
-    case 'editorial':
-      // The scorecard example carries content (what a role must deliver, the proof, the handoff), so screen readers
-      // read it as a named figure; only the issue number and the rule line are decoration.
-      return <div className="artifact artifact-editorial" role="figure" aria-label="ตัวอย่าง Role scorecard"><span aria-hidden="true">NO. {String(site.number).padStart(2, '0')} / role scorecard</span><strong lang="en">Role scorecard</strong><ol className="editorial-rows"><li>ผลลัพธ์ที่ role ต้องส่ง</li><li>หลักฐานที่ใช้ตัดสินแต่ละข้อ</li><li>ผู้ตัดสินใจและจุดส่งต่อ</li></ol><i aria-hidden="true" /><em lang="en">fit / proof / handoff</em></div>;
-    case 'terminal':
-      return <div className="artifact artifact-terminal" aria-hidden="true"><div className="terminal-top">READINESS_CONSOLE / {site.stage}</div>{labels.map((label, index) => <div className="terminal-row" key={label}><span>{String(index + 1).padStart(2, '0')}</span><strong>{label}</strong><i /></div>)}<small>status: inspectable</small></div>;
-    case 'blueprint':
-      return <div className="artifact artifact-blueprint" aria-hidden="true"><span className="blueprint-axis blueprint-axis-x" /><span className="blueprint-axis blueprint-axis-y" /><span className="blueprint-node node-a" /><span className="blueprint-node node-b" /><span className="blueprint-node node-c" /><span className="blueprint-label label-a">ฐานเดิม</span><span className="blueprint-label label-b">ต้นแบบ</span><span className="blueprint-label label-c">ตรวจรับ</span><strong>ONE WORKFLOW</strong><small>baseline → prototype → acceptance</small></div>;
-    case 'boardpaper':
-      return <div className="artifact artifact-boardpaper" aria-hidden="true"><div className="boardpaper-head"><strong>CONTROL REGISTER</strong><span>REV / 01</span></div>{labels.map((label, index) => <div className="boardpaper-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i>owner / evidence</i></div>)}</div>;
-    case 'dealroom':
-      return <div className="artifact artifact-dealroom" aria-hidden="true"><div className="dealroom-ticker"><strong>FACT</strong><span>ASSUMPTION</span><em>GAP</em></div><div className="dealroom-bars"><i><b>ข้อเท็จจริง</b></i><i><b>สมมติฐาน</b></i><i><b>ช่องว่าง</b></i></div><small>DILIGENCE / TRACEABLE</small></div>;
-    case 'fieldmanual':
-      return <div className="artifact artifact-fieldmanual" aria-hidden="true"><div className="fieldmanual-stamp">FIELD<br />CHECK</div><div className="fieldmanual-route"><i /><i /><i /><i /></div><strong>ASSET / RISK / ACCEPTANCE</strong><small>HANDOFF MAP — REV A</small></div>;
-    case 'labnote':
-      return <div className="artifact artifact-labnote" aria-hidden="true"><span className="lab-orbit orbit-one" /><span className="lab-orbit orbit-two" /><span className="lab-node lab-node-a" /><span className="lab-node lab-node-b" /><span className="lab-node lab-node-c" /><strong>TECH → IP → MARKET</strong><small>unknowns remain visible</small></div>;
-    case 'chambers':
-      return <div className="artifact artifact-chambers" aria-hidden="true"><div className="chambers-seal">ก</div><div className="chambers-rule" /><strong>สิทธิ / หน้าที่ / ผู้รับผิดชอบ</strong><em>RIGHT / DUTY / OWNER</em><small>CAPABILITY FOLIO / FUTURE</small></div>;
-    case 'capitalledger':
-      return <div className="artifact artifact-capitalledger" aria-hidden="true"><div className="ledger-head"><strong>CAPITAL LEDGER</strong><span>THESIS</span></div>{labels.slice(0, 3).map((label, index) => <div className="ledger-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i /></div>)}<small>risk / governance / operations</small></div>;
-    case 'clinical':
-      return <div className="artifact artifact-clinical" aria-hidden="true"><div className="clinical-pulse"><i /><i /><i /><i /><i /></div><strong>SAFETY FIRST / EVIDENCE NEXT</strong><small>qualified review boundary</small></div>;
-    case 'architectural':
-      return <div className="artifact artifact-architectural" aria-hidden="true"><div className="plan-room room-one">DATA</div><div className="plan-room room-two">ASSET</div><div className="plan-room room-three">OPS</div><div className="plan-door" /><strong>PROPERTY OPERATING PLAN</strong></div>;
-    case 'solarfield':
-      return <div className="artifact artifact-solarfield" aria-hidden="true"><div className="solar-sun" /><span className="solar-orbit solar-orbit-one" /><span className="solar-orbit solar-orbit-two" /><strong>PROJECT / PERMIT / GRID</strong><small>OPERATING RISK VISIBLE</small></div>;
-    case 'missionbrief':
-      return <div className="artifact artifact-missionbrief" aria-hidden="true"><div className="mission-stamp">MISSION<br />ASSURANCE</div><div className="mission-grid"><i /><i /><i /><i /><i /><i /></div><strong>AUTHORIZATION BOUNDARY</strong></div>;
-    case 'riskmatrix':
-      return <div className="artifact artifact-riskmatrix" aria-hidden="true"><div className="risk-cells">{Array.from({ length: 9 }, (_, index) => <i key={index} />)}</div><strong>EXPOSURE / CAPITAL / TRANSFER</strong><small>DATA BEFORE STRUCTURE</small></div>;
-    default:
-      return null;
-  }
+const ROAD = 'M560 820C600 740 760 720 780 660S920 600 1000 570 1070 540 1060 520';
+
+function HeroScene() {
+  return (
+    <div className="scene" aria-hidden="true">
+      <div className="lyr pl-sky fill" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
+          <g className="drift">
+            <defs>
+              <filter id="pw-sh" x="-5%" y="-20%" width="110%" height="140%">
+                <feDropShadow dx="0" dy="-6" stdDeviation="6" floodColor="#5a2a12" floodOpacity=".18" />
+              </filter>
+            </defs>
+            <rect width="1440" height="820" fill="#f7efe6" />
+            <circle cx="1080" cy="480" r="110" fill="#e9c46a" />
+            <circle cx="1080" cy="480" r="150" fill="none" stroke="#e9c46a" strokeWidth="2" strokeDasharray="3 12" />
+            <g className="cloud cloud-a"><path d="M180 200h220a34 34 0 0 0-34-34 46 46 0 0 0-86-10 30 30 0 0 0-56 18 26 26 0 0 0-44 26z" fill="#fffaf4" filter="url(#pw-sh)" /></g>
+            <g className="cloud cloud-b"><path d="M1060 150h170a28 28 0 0 0-28-28 38 38 0 0 0-70-8 24 24 0 0 0-46 14 22 22 0 0 0-26 22z" fill="#fffaf4" filter="url(#pw-sh)" /></g>
+            <g className="birds"><path d="M1240 330q10-10 20 0q10-10 20 0M1300 300q8-8 16 0q8-8 16 0" fill="none" stroke="#2b1d14" strokeWidth="2.2" strokeLinecap="round" /></g>
+          </g>
+        </svg>
+      </div>
+      <div className="lyr pl-h1 fill" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
+          <g className="drift"><path d="M0 520C160 470 300 440 460 470S760 420 900 450 1220 400 1440 440V820H0Z" fill="#efd6bf" filter="url(#pw-sh)" /></g>
+        </svg>
+      </div>
+      <div className="lyr pl-h2 fill" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
+          <g className="drift">
+            <path d="M0 590C200 540 360 560 520 530S820 560 1000 520 1300 540 1440 520V820H0Z" fill="#e6b994" filter="url(#pw-sh)" />
+            <path id="pw-road" d={ROAD} fill="none" stroke="#a2481f" strokeWidth="34" strokeLinecap="round" />
+            <path d={ROAD} fill="none" stroke="#f7efe6" strokeWidth="2" strokeDasharray="10 12" className="road-dash" />
+            <g className="walker"><circle r="9" fill="#2b1d14" /><circle r="16" fill="none" stroke="#2b1d14" strokeWidth="2" opacity=".35" /></g>
+          </g>
+        </svg>
+      </div>
+      <div className="lyr pl-h3 fill" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
+          <g className="drift">
+            <path d="M0 660C180 620 300 640 440 610S640 650 700 690 760 820 760 820H0Z" fill="#cf8a5c" filter="url(#pw-sh)" />
+            <path d="M1440 640C1280 600 1140 640 1040 620S880 660 840 700 820 820 820 820H1440Z" fill="#cf8a5c" filter="url(#pw-sh)" />
+          </g>
+        </svg>
+      </div>
+      <div className="lyr pl-h4 fill" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
+          <g className="drift">
+            <path d="M0 740C140 700 260 720 380 700S560 760 600 820H0Z" fill="#a2481f" filter="url(#pw-sh)" />
+            <path d="M1440 720C1320 690 1200 720 1100 710S940 780 900 820H1440Z" fill="#8a3c19" filter="url(#pw-sh)" />
+            <g fill="#2b1d14">
+              <path d="M150 700l14-60 14 60z" /><rect x="161" y="698" width="6" height="18" />
+              <path d="M200 708l10-44 10 44z" />
+              <path d="M1260 690l16-70 16 70z" /><rect x="1273" y="688" width="6" height="20" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
 }
 
+const scoreRows = [
+  { label: 'ระบบโหลดสูง', need: 'ต้องมี', width: '92%' },
+  { label: 'PostgreSQL ลึก', need: 'ต้องมี', width: '80%', delay: '1.5s' },
+  { label: 'ระบบเงินจริง', need: 'ต้องมี', width: '70%', delay: '1.8s' },
+  { label: 'Go / Kotlin', need: 'มีก็ดี', width: '45%', delay: '2.1s', soft: true },
+] as const;
+
+const stops = [
+  { title: 'Scorecard ของตำแหน่ง', text: 'นั่งคุยกับคนที่จะเป็นหัวหน้า แปลงความต้องการเป็นเกณฑ์ที่วัดได้' },
+  { title: 'Shortlist 5–8 คน', text: 'ทุกคนยินยอมให้ส่งชื่อ และรู้รายละเอียดงานแล้ว' },
+  { title: 'Evidence pack', text: 'หลักฐานต่อคนเทียบ scorecard พร้อมคำถามสำหรับวันสัมภาษณ์' },
+] as const;
+
+const roles = ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer'] as const;
+
+const pilotTerms = [
+  'หนึ่งตำแหน่งต่อหนึ่งโครงการนำร่อง',
+  'อัปเดตความคืบหน้าทุกสัปดาห์',
+  'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น',
+  'ค่าบริการตกลงเป็นลายลักษณ์อักษรก่อนเริ่ม',
+] as const;
+
+const between = { display: 'flex', justifyContent: 'space-between' } as const;
+const sectionHead = { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'end', gap: 16 } as const;
+const twoCol = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(440px,100%),1fr))', alignItems: 'center' } as const;
+
 export default function HomePage() {
-  const readiness = readinessCopy(site.status);
-  // Widened so the same page compiles for every vertical, whatever its status literal.
-  const locked = (site.status as AgencyStatus) === 'locked';
-  const servicePath = `/services/${pseoService.slug}`;
-
   return (
-    <div className={`site-shell archetype-${site.design.archetype}`} data-site={site.slug}>
-      <header className="site-header">
-        <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
-          <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
-        </a>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
-      </header>
+    <div className="p">
+      <PathwiseHeader />
 
-      <main id="main-content" className="site-main">
-        <section id="top" className="hero">
-          <div className="hero-copy">
-            <h1><LangText text={site.promise} /></h1>
-            <p className="hero-thesis"><LangText text={site.design.thesis} /></p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#offer">{site.cta}<span className="link-mark" aria-hidden="true" /></a>
-              {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
+      <main id="main-content">
+        <section id="top" className="pw-hero">
+          <HeroScene />
+          <div className="wrap pw-hero-copy">
+            <p className="serif" style={{ margin: 0, fontStyle: 'italic', fontSize: 20, color: '#7d3818' }}>Specialist technical search</p>
+            <h1>หาคนที่ใช่<br />ก่อนตำแหน่งจะว่างนาน</h1>
+            <p style={{ margin: 0, fontSize: 'clamp(17px,1.6cqi,21px)', color: '#4a3829', maxWidth: 560 }}>วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV</p>
+            <a href="#pilot" className="btn btn-rust">ดูโครงการนำร่อง →</a>
+            <MotionToggle />
+          </div>
+          <div className="tag" aria-hidden="true"><i />ตัวอย่าง: shortlist กำลังเดินทาง</div>
+          <figure className="score">
+            <figcaption style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 6 }}>
+              <span className="serif" style={{ fontSize: 19, fontWeight: 700 }}>Role scorecard</span>
+              <span style={{ fontSize: 12, background: '#e9c46a', padding: '2px 8px', borderRadius: 4 }}>ตัวอย่าง</span>
+            </figcaption>
+            <p style={{ margin: '0 0 12px', fontSize: 14, color: '#5a4636' }}>Senior Backend · ทีม payments</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14 }}>
+              {scoreRows.map((row) => (
+                <div key={row.label}>
+                  <div style={'soft' in row ? { ...between, color: '#5a4636' } : between}><span>{row.label}</span><span>{row.need}</span></div>
+                  <div className="meter"><b style={{ width: row.width, ...('delay' in row ? { animationDelay: row.delay } : {}), ...('soft' in row ? { background: '#c9a06b' } : {}) }} /></div>
+                </div>
+              ))}
             </div>
-            {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
-            {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
-            <div className="hero-meta"><span lang="en">{site.design.material}</span><span>showcase / {site.stage}</span></div>
-          </div>
-          <div className="hero-art">
-            <Artifact />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
-          </div>
+          </figure>
         </section>
 
-        <section className="signal-row" aria-label="ขอบเขตของ vertical">
-          <div><span>สำหรับใคร</span><strong>{site.buyer}</strong></div>
-          <div><span>เริ่มจาก</span><strong>{site.offer}</strong></div>
-          <div><span>สถานะ</span><strong>{readiness.label}</strong></div>
-        </section>
-
-        <section className="story-section">
-          <div><h2>โจทย์ที่ต้องทำให้เห็นชัด</h2></div>
-          <p>{site.problem}</p>
-        </section>
-
-        <section id="offer" className="offer-section">
-          <div className="offer-intro"><h2>{site.offer}</h2><p>{site.offerDetail}</p></div>
-          <div className="offer-register">
-            <div className="register-row"><span>ขอบเขตตั้งต้น</span><div className="scope-list">{site.scope.map((item) => <strong key={item}><LangText text={item} /></strong>)}</div></div>
-            <div className="register-row"><span>สิ่งที่ต้อง build</span><p>{site.asset}</p></div>
-            <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
+        <section id="approach" style={{ background: '#2b1d14', color: '#f7efe6' }}>
+          <div className="wrap" style={{ paddingTop: 96, paddingBottom: 110, display: 'flex', flexDirection: 'column', gap: 64 }}>
+            <div style={sectionHead}>
+              <h2 style={{ maxWidth: 640 }}>จากโจทย์<br /><i style={{ fontWeight: 500, color: '#e9c46a' }}>ถึงวันสัมภาษณ์</i></h2>
+              <p style={{ margin: 0, color: '#d9c8b6', maxWidth: 380 }}>สามจุดแวะบนเส้นทางเดียว ทุกจุดมีเอกสารให้คุณตรวจได้</p>
+            </div>
+            <div className="road">
+              <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M40 16C240 120 380 -20 600 30S960 110 1160 20" fill="none" stroke="#e9c46a" strokeWidth="2" /></svg>
+              {stops.map((stop, index) => (
+                <div className="stop" key={stop.title}>
+                  <span className="pin">{index + 1}</span>
+                  <h3 style={{ margin: '8px 0 0', fontSize: 24 }}>{stop.title}</h3>
+                  <p style={{ margin: 0, color: '#d9c8b6' }}>{stop.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section id="readiness" className="readiness-section">
-          <div><h2>สถานะที่พูดได้ตรง ๆ</h2><p>หน้าเว็บนี้ใช้สำหรับ showcase และ message testing เท่านั้น ยังไม่มี lead form หรือการรับข้อมูลลูกค้า</p></div>
-          <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a><span>{site.stage} / {site.status}</span></div>
+        <section className="wrap" style={{ ...twoCol, paddingTop: 104, paddingBottom: 88, gap: 48 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#7d3818' }}>Evidence pack</p>
+            <h2>ไม่ใช่กองเรซูเม่<br />แต่เป็นหลักฐาน</h2>
+            <p style={{ margin: 0, color: '#5a4636' }}>ผู้สมัครแต่ละคนมาพร้อมหน้าสรุปเทียบกับเกณฑ์ที่คุณตั้ง ส่วนที่ยังไม่แน่ใจ เราเขียนบอกตรง ๆ พร้อมคำถามให้ถามต่อ</p>
+            <p style={{ margin: 0, fontSize: 14, color: '#7a6452' }}>ภาพประกอบเป็นตัวอย่าง ไม่ใช่ข้อมูลผู้สมัครจริง</p>
+          </div>
+          <div className="deck" aria-hidden="true">
+            <div className="cand c1"><div className="ava" style={{ background: 'conic-gradient(#e9c46a 0 25%,#a2481f 0 50%,#e9c46a 0 75%,#a2481f 0)' }} /><div className="ln" style={{ width: '70%' }} /><div className="ln" style={{ width: '50%' }} /><span className="chk">ระบบโหลดสูง</span><span className="chk">PostgreSQL</span></div>
+            <div className="cand c2"><div className="ava" style={{ background: 'radial-gradient(circle at 30% 30%,#e9c46a,#a2481f)' }} /><div className="ln" style={{ width: '64%' }} /><div className="ln" style={{ width: '44%' }} /><span className="chk">ระบบเงินจริง</span><span className="chk">Mentor</span></div>
+            <div className="cand c3"><div className="ava" style={{ background: 'repeating-linear-gradient(45deg,#2b1d14 0 6px,#e9c46a 6px 12px)' }} /><div className="ln" style={{ width: '72%' }} /><div className="ln" style={{ width: '40%' }} /><span className="chk">Data pipeline</span><span className="chk">Kotlin</span></div>
+            <div className="cand c4"><div className="ava" style={{ background: 'linear-gradient(135deg,#a2481f 50%,#2b1d14 50%)' }} /><div className="serif" style={{ fontSize: 20, fontWeight: 700 }}>ผู้สมัคร D</div><div className="ln" style={{ width: '56%' }} /><span className="chk">ระบบโหลดสูง</span><span className="chk">PostgreSQL</span><span className="chk">ระบบเงินจริง</span><p style={{ margin: 'auto 0 0', fontSize: 13, color: '#5a4636' }}>ยังไม่แน่ใจ: ประสบการณ์ on-call</p></div>
+          </div>
         </section>
 
-        <footer className="site-footer"><span>SE / {site.name}</span><span>public showcase · content-safe · no client claims</span><SiteLinks /></footer>
+        <section id="roles" style={{ paddingBottom: 96 }}>
+          <div className="wrap" style={{ ...sectionHead, marginBottom: 28 }}>
+            <h2>เราโฟกัสแคบ โดยตั้งใจ</h2>
+            <p style={{ margin: 0, color: '#5a4636', maxWidth: 400 }}>เฉพาะ senior ในบริษัทซอฟต์แวร์และ AI แบบ B2B ที่การจ้างผิดคนแพงที่สุด</p>
+          </div>
+          {/* The roles are readable at once in this list; the marquee below is decoration only. */}
+          <ul className="wrap pw-role-list">{roles.map((role) => <li key={role}>{role}</li>)}</ul>
+          <div className="roles" aria-hidden="true">
+            <div>{[...roles, ...roles].map((role, index) => <span key={index}>{role}</span>)}</div>
+          </div>
+        </section>
+
+        <section id="pilot" style={{ background: '#efe2d2' }}>
+          <div className="wrap" style={{ ...twoCol, paddingTop: 88, paddingBottom: 88, gap: 40 }}>
+            <blockquote className="serif" style={{ margin: 0, fontSize: 'clamp(28px,3.4cqi,44px)', lineHeight: 1.35, fontStyle: 'italic' }}>“พูดตรง ๆ Pathwise ยังใหม่ สิ่งที่เราเสนอคือขอบเขตชัด เกณฑ์ชัด และรายงานผลแบบเปิดเผยทุกสัปดาห์”</blockquote>
+            <ul style={{ margin: 0, padding: 28, listStyle: 'none', background: '#fffaf4', borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {pilotTerms.map((term) => <li key={term} style={{ display: 'flex', gap: 12 }}><span style={{ color: '#a2481f' }} aria-hidden="true">●</span>{term}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section id="status" className="wrap" style={{ paddingTop: 110, paddingBottom: 110, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+          <svg width="120" height="40" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30C30 30 30 10 60 10S90 30 116 30" fill="none" stroke="#a2481f" strokeWidth="2.5" strokeLinecap="round" /><circle cx="116" cy="30" r="5" fill="#2b1d14" /></svg>
+          <h2 style={{ fontSize: 'clamp(36px,5.2cqi,72px)', maxWidth: 820 }}>ตำแหน่งไหนที่ว่างนานเกินไปแล้ว?</h2>
+          <p style={{ margin: 0, color: '#5a4636', maxWidth: 560 }}>โครงการนำร่องกำลังเตรียมเปิด ตอนนี้ยังไม่รับคำขอหรือข้อมูลผู้สมัคร ระหว่างนี้ดูขอบเขตและเงื่อนไขของโครงการนำร่องได้ก่อน</p>
+          <a href="#pilot" className="btn btn-rust">ดูโครงการนำร่อง</a>
+        </section>
       </main>
+
+      <PathwiseFooter />
     </div>
   );
 }

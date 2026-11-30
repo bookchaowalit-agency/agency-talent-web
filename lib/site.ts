@@ -1,20 +1,20 @@
 export const site = {
   "number": 1,
   "slug": "talent",
-  "name": "Talent",
-  "thaiName": "Talent & Workforce",
+  "name": "Pathwise Talent",
+  "thaiName": "Specialist technical search",
   "buyer": "CEO, CHRO และ hiring manager",
-  "promise": "ช่วยทีมได้คนสำคัญที่เหมาะกับงาน พร้อมหลักฐานประกอบการตัดสินใจ",
+  "promise": "วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV",
   "problem": "ทีมต้องตัดสินใจเรื่องตำแหน่งสำคัญจาก CV ที่ให้หลักฐานความสามารถจริงไม่พอ",
   "offer": "Specialist technical search pilot",
   "offerDetail": "role scorecard, consented shortlist 5–8 ราย และ evidence pack สำหรับ interview handoff",
   "fit": "กำลังทดสอบกับ senior backend, data และ AI engineer ในบริษัท software/AI B2B",
   "cta": "ดูรูปแบบ search pilot",
   "scope": [
-    "Specialist search",
-    "Executive search",
-    "Talent intelligence",
-    "Workforce signals"
+    "Senior Backend Engineer",
+    "Data Engineer",
+    "AI / ML Engineer",
+    "Specialist technical search pilot"
   ],
   "asset": "Talent network · hiring outcomes · consented benchmarks",
   "stage": "P0",
@@ -24,19 +24,19 @@ export const site = {
     "productionUrl": "https://solo-agency-talent.vercel.app",
     "archetype": "editorial",
     "motif": "editorial",
-    "world": "Editorial talent dossier",
-    "material": "paper / ink / vermilion",
+    "world": "Specialist technical search",
+    "material": "sand / brown ink / rust / ochre",
     "thesis": "คัดคนสำคัญด้วย scorecard และหลักฐานที่ทีมใช้ตัดสินใจต่อได้",
     "artifactCaption": "A working page for specialist search — not a candidate database.",
     "colors": {
-      "bg": "#f6efe5",
-      "ink": "#201b18",
-      "muted": "#665c52",
-      "line": "#cbbbad",
-      "panel": "#e9d9c9",
-      "accent": "#cf5b3f",
-      "inverse": "#211b18",
-      "inverseInk": "#f8f0e7"
+      "bg": "#f7efe6",
+      "ink": "#2b1d14",
+      "muted": "#5a4636",
+      "line": "#e2d3c2",
+      "panel": "#efe2d2",
+      "accent": "#a2481f",
+      "inverse": "#2b1d14",
+      "inverseInk": "#f7efe6"
     }
   }
 } as const;
