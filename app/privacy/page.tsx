@@ -32,6 +32,10 @@ export default function PrivacyPage() {
           <p>การส่งรายงานเป็นการเชื่อมต่อเครือข่ายตามปกติ เซิร์ฟเวอร์ของ Sentry จึงเห็นการเชื่อมต่อเหมือน request เว็บทั่วไป แต่เว็บนี้ไม่ได้แนบ IP หรือข้อมูลผู้ใช้ไปกับรายงาน</p>
           <p>เว็บนี้ไม่ใช้ performance tracing, session replay หรือ trace header ที่ส่งไปกับ request อื่น</p>
         </section>
+        <section className="pseo-section pseo-privacy" aria-labelledby="controller-title">
+          <h2 id="controller-title">ผู้ควบคุมข้อมูลและการติดต่อ</h2>
+          <p>เว็บไซต์นี้ดำเนินการโดยบุคคลธรรมดาในประเทศไทย ซึ่งเป็นผู้ควบคุมข้อมูลส่วนบุคคลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ขอดู แก้ไข ลบ หรือคัดค้านการใช้ข้อมูลของคุณได้ทางอีเมล <span className="pw-email">bookchaowalit.work@gmail.com</span> เราตอบภายใน 30 วัน</p>
+        </section>
       </main>
       <PseoFooter />
     </div>
