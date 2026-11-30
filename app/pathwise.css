@@ -126,3 +126,5 @@
 .pseo-privacy h3{margin:28px 0 0;font-size:18px}
 .pseo-privacy p,.pseo-privacy li{max-width:760px;color:var(--ink);font-size:16px;line-height:1.75}
 .pseo-privacy ul{padding-left:22px}
+/* Motion waits for the pause control (components/motion-toggle.tsx sets data-motion-ready). */
+.p:not([data-motion-ready]) *,.p:not([data-motion-ready]) *::before,.p:not([data-motion-ready]) *::after{animation-play-state:paused!important}
