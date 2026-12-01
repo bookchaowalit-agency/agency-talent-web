@@ -35,7 +35,7 @@ export function PseoHeader() {
 }
 
 export function PseoFooter() {
-  return <div className="p"><PathwiseFooter home="/" /></div>;
+  return <div className="p"><PathwiseFooter /></div>;
 }
 
 export function PseoLandingPage({ service = pseoService }: { service?: PseoService }) {

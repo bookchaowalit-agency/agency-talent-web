@@ -32,7 +32,7 @@ export function PathwiseHeader({ home = '' }: ChromeProps) {
   );
 }
 
-export function PathwiseFooter({ home = '' }: ChromeProps) {
+export function PathwiseFooter() {
   return (
     <footer className="pw-footer">
       <div className="wrap">

@@ -17,7 +17,6 @@ export function MotionToggle() {
       ref={ref}
       type="button"
       className="pw-motion"
-      aria-pressed={paused}
       onClick={(event) => {
         const next = !paused;
         const root = event.currentTarget.closest('.p');
