@@ -1,0 +1,131 @@
+/*
+ * Pathwise Talent: ported from the approved canvas design (Pathwise-Home). Everything sits under .p, the page
+ * root and container (cqi units, @container below). Class names follow the design, except .pw-hero /
+ * .pw-hero-copy (the old showcase's .hero rules live in ux-floor.css) and .cloud-a / .cloud-b (in the design the
+ * clouds shared .c1 / .c2 with the candidate cards and picked up their rotate transforms).
+ * .score margin moved from an inline style into CSS so the narrow-width rule below can centre it.
+ * Fonts: --sans (Anuphan) and --serif (Fraunces, then Anuphan) come from app/globals.css and app/layout.tsx.
+ */
+.p{container-type:inline-size;background:#f7efe6;color:#2b1d14;font-family:var(--sans);font-size:17px;line-height:1.7;overflow:hidden}
+.p a{color:inherit}
+.p .serif{font-family:var(--serif)}
+.p .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.p h1{margin:0;font-family:var(--serif);font-size:clamp(44px,6.6cqi,96px);line-height:var(--leading-thai-heading,1.35);font-weight:700;letter-spacing:-.01em}
+.p h2{margin:0;font-family:var(--serif);font-size:clamp(32px,4.2cqi,58px);line-height:var(--leading-thai-heading,1.35);font-weight:700}
+.p .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.p .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(43,29,20,.55)}
+.p .btn-rust{background:#a2481f;color:#fff}
+.p .pw-hero{position:relative;min-height:clamp(720px,62cqi,900px);display:flex;flex-direction:column}
+.p .pw-hero-copy{position:relative;z-index:2;padding-top:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.p .line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.p .line path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:p-draw 5s cubic-bezier(.6,0,.2,1) .4s forwards}
+@keyframes p-draw{to{stroke-dashoffset:0}}
+.p .score{margin:0;position:absolute;z-index:3;right:clamp(16px,6cqi,96px);bottom:clamp(40px,8cqi,120px);width:min(340px,calc(100% - 32px));background:#fffaf4;border-radius:10px;padding:22px;box-shadow:0 30px 60px -30px rgba(43,29,20,.6);animation:p-float 8s ease-in-out infinite;transform-origin:bottom right}
+.p .tag{position:absolute;z-index:3;left:clamp(16px,6cqi,96px);bottom:clamp(110px,12cqi,200px);background:#2b1d14;color:#f7efe6;border-radius:999px;padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center;animation:p-float 7s ease-in-out 1s infinite}
+.p .tag i{width:10px;height:10px;border-radius:50%;background:#e9c46a;animation:p-ping 2s ease-out infinite}
+@keyframes p-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+@keyframes p-ping{0%{box-shadow:0 0 0 0 rgba(233,196,106,.8)}100%{box-shadow:0 0 0 12px rgba(233,196,106,0)}}
+.p .meter{height:6px;border-radius:3px;background:#efe2d2;overflow:hidden}
+.p .meter b{display:block;height:100%;background:#a2481f;border-radius:3px;transform-origin:left;animation:p-fill 2.2s cubic-bezier(.2,.8,.2,1) 1.2s both}
+@keyframes p-fill{from{transform:scaleX(0)}}
+.p .deck{position:relative;height:420px;max-width:520px;width:100%;justify-self:center}
+.p .cand{position:absolute;left:50%;top:50%;width:260px;height:340px;margin:-170px 0 0 -130px;background:#fffaf4;border:1px solid #e2d3c2;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 40px -28px rgba(43,29,20,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.p .deck:hover .c1{transform:rotate(-16deg) translate(-120px,10px)}
+.p .deck:hover .c2{transform:rotate(-5deg) translate(-40px,-10px)}
+.p .deck:hover .c3{transform:rotate(6deg) translate(40px,-6px)}
+.p .deck:hover .c4{transform:rotate(15deg) translate(118px,14px)}
+.p .c1{transform:rotate(-10deg) translate(-70px,10px)}.p .c2{transform:rotate(-3deg) translate(-22px,-4px)}.p .c3{transform:rotate(4deg) translate(24px,0)}.p .c4{transform:rotate(10deg) translate(70px,12px)}
+.p .ava{width:56px;height:56px;border-radius:50%}
+.p .ln{height:8px;border-radius:4px;background:#efe2d2}
+.p .chk{display:flex;gap:8px;align-items:center;font-size:13px}
+.p .chk::before{content:"";width:14px;height:14px;border-radius:3px;background:#a2481f}
+.p .road{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px}
+.p .road svg{position:absolute;left:0;right:0;top:20px;width:100%;height:120px;z-index:0}
+.p .road svg path{stroke-dasharray:10 12;animation:p-march 2s linear infinite}
+@keyframes p-march{to{stroke-dashoffset:-44}}
+.p .stop{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.p .pin{width:72px;height:72px;border-radius:50%;background:#e9c46a;color:#2b1d14;display:grid;place-items:center;font-family:var(--serif);font-size:30px;font-weight:700;box-shadow:0 0 0 10px #2b1d14}
+.p .roles{white-space:nowrap;overflow:hidden;border-block:1px solid #e2d3c2;padding:26px 0}
+.p .roles div{display:inline-flex;gap:56px;animation:p-marq 40s linear infinite;font-family:var(--serif);font-size:clamp(34px,5cqi,70px);font-style:italic}
+.p .roles div span::after{content:"◦";margin-left:56px;color:#a2481f;font-style:normal}
+@keyframes p-marq{to{transform:translateX(-50%)}}
+
+.lyr{position:absolute;inset:0;will-change:transform}
+.lyr svg{width:100%;height:100%;display:block;overflow:visible}
+.lyr .drift{animation:sc-drift var(--dt,14s) ease-in-out infinite}
+@keyframes sc-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--dx,0px),var(--dy,0px))}}
+@keyframes sc-par{to{transform:translate3d(0,var(--py,0px),0)}}
+@supports (animation-timeline: scroll()){.lyr{animation:sc-par linear both;animation-timeline:scroll(root);animation-range:0 900px}}
+.bob{animation:sc-bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.spin-slow{animation:sc-spin 24s linear infinite}
+@keyframes sc-spin{to{transform:rotate(360deg)}}
+.led{animation:sc-led 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.6s)}
+@keyframes sc-led{0%,100%{opacity:1}50%{opacity:.25}}
+
+.p .scene{position:absolute;inset:0;overflow:hidden}
+.p .pl-sky{--py:220px;--dt:30s}
+.p .pl-h1{--py:160px;--dx:-14px;--dt:22s}
+.p .pl-h2{--py:100px;--dx:10px;--dt:18s}
+.p .pl-h3{--py:50px;--dx:-8px;--dt:16s}
+.p .pl-h4{--py:0px;--dx:6px;--dt:14s}
+.p .cloud{animation:p-cloud 40s linear infinite}
+.p .cloud-b{animation-duration:55s;animation-direction:reverse}
+@keyframes p-cloud{0%,100%{transform:translateX(0)}50%{transform:translateX(120px)}}
+.p .birds{animation:p-birds 16s ease-in-out infinite}
+@keyframes p-birds{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,-20px)}}
+.p .road-dash{animation:p-road 1.4s linear infinite}
+@keyframes p-road{to{stroke-dashoffset:-22}}
+.p .walker{offset-path:path('M560 820C600 740 760 720 780 660S920 600 1000 570 1070 540 1060 520');offset-rotate:0deg;animation:p-walk 12s ease-in-out infinite}
+@keyframes p-walk{0%{offset-distance:0%;opacity:0}8%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+/* Up to 1100px the scorecard leaves the hero corner and sits below the copy, so it never covers the pause button. */
+@container (max-width:1100px){.p .pw-hero{min-height:0;padding-bottom:48px}.p .score{position:relative;right:auto;bottom:auto;margin:300px auto 0}}
+@container (max-width:760px){.p .tag{display:none}.p .deck{transform:scale(.76)}.p .road svg{display:none}}
+@media (prefers-reduced-motion:reduce){.p *{animation:none!important;transition:none!important}.p .line path{stroke-dashoffset:0}}
+
+/* Shared chrome (header and footer on every page), moved out of the design's inline styles. */
+.p .pw-header{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.p .pw-brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.p .pw-brand-name{font-size:22px;font-weight:700}
+.p .pw-brand-name i{font-weight:500}
+.p .pw-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:15px}
+.p .pw-nav a:not(.btn){text-decoration:none;padding:12px 0}
+.p .pw-nav .btn{border:1.5px solid #2b1d14}
+.p .pw-footer{border-top:1px solid #e2d3c2}
+.p .pw-footer .wrap{padding-top:26px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-size:14px;color:#5a4636}
+.p .pw-footer strong{color:#2b1d14}
+.p .pw-footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
+/* 44px tap targets for the footer links (the design drew them as plain 14px text). */
+.p .pw-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.p :focus-visible{outline:3px solid #a2481f;outline-offset:2px}
+.p #approach :focus-visible{outline-color:#e9c46a}
+/* Service pages line up with the Pathwise header and footer (1200px column, 24px gutter). */
+.pseo-main{width:min(100%,1200px);padding:0 24px 70px}
+
+/* Motion off (reduced motion, or the hero pause button): every loop stops, and the role marquee becomes a plain
+   wrapped list of the three roles (the duplicate set only exists for the loop). WCAG 2.2.2. */
+.p[data-motion="paused"] *,.p[data-motion="paused"] *::before,.p[data-motion="paused"] *::after{animation-play-state:paused!important}
+.p .pw-motion{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2b1d14;border-radius:999px;background:#fffaf4;color:#2b1d14;font:inherit;font-size:14px;cursor:pointer}
+.p .pw-motion span{font-size:11px}
+@media (prefers-reduced-motion:reduce){
+  .p .pw-motion{display:none}
+  .p .roles{white-space:normal}
+  .p .roles div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:0 24px}
+  .p .roles div span:nth-child(n+4){display:none}
+  .p .roles div span::after{content:none}
+}
+.p[data-motion="paused"] .roles{white-space:normal}
+.p[data-motion="paused"] .roles div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:0 24px;animation:none!important}
+.p[data-motion="paused"] .roles div span:nth-child(n+4){display:none}
+.p[data-motion="paused"] .roles div span::after{content:none}
+
+/* The three roles as a static list under the heading (the marquee is decoration only). */
+.p .pw-role-list{display:flex;flex-wrap:wrap;gap:10px;margin:0 auto 28px;list-style:none}
+.p .pw-role-list li{padding:6px 14px;border:1px solid #e2d3c2;border-radius:999px;background:#fffaf4;font-size:15px}
+.pseo-privacy h2{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,38px);line-height:var(--leading-thai-heading,1.35)}
+.pseo-privacy h3{margin:28px 0 0;font-size:18px}
+.pseo-privacy p,.pseo-privacy li{max-width:760px;color:var(--ink);font-size:16px;line-height:1.75}
+.pseo-privacy ul{padding-left:22px}
+/* Motion waits for the pause control (components/motion-toggle.tsx sets data-motion-ready). */
+.p:not([data-motion-ready]) *,.p:not([data-motion-ready]) *::before,.p:not([data-motion-ready]) *::after{animation-play-state:paused!important}
+.p:not([data-motion-ready]) .pw-motion{visibility:hidden}

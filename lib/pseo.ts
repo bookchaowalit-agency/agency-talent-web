@@ -46,8 +46,8 @@ export const pseoService: PseoService = {
   ],
   "readiness": "ต้องมี talent owner, role brief, consent/retention boundary และ reviewer ก่อนเปิด inquiry",
   "agencySlug": "talent",
-  "agencyName": "Talent",
-  "agencyThaiName": "Talent & Workforce",
+  "agencyName": "Pathwise Talent",
+  "agencyThaiName": "Specialist technical search",
   "agencyStatus": "incubating",
   "agencyStage": "P0"
 };

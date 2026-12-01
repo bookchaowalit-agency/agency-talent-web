@@ -1,4 +1,34 @@
-# Local Noto Thai fonts
+# Local fonts
+
+## Pathwise Talent fonts (loaded)
+
+`app/layout.tsx` loads these through `next/font/local`; the build and visitors make no Google Fonts request.
+They come unmodified from the npm packages `@fontsource-variable/fraunces@5.3.0` and
+`@fontsource-variable/anuphan@5.3.0` (files under `files/`, renamed only). All are variable `wght` fonts.
+
+| Local WOFF2 file | Package file | Weights / style | SHA-256 |
+| --- | --- | --- | --- |
+| `Fraunces-Latin-Variable.woff2` | `fraunces-latin-wght-normal.woff2` | 100–900 normal | `7f9d191d999336d3b9790afa72e1358e50a13b06d4f289341e92a311967a80f9` |
+| `Fraunces-Latin-Italic-Variable.woff2` | `fraunces-latin-wght-italic.woff2` | 100–900 italic | `bceec2ef4d549efbc8df0194a8d5280b6a64c3e399244dffccd9ea1bd9ad6db7` |
+| `Anuphan-Latin-Variable.woff2` | `anuphan-latin-wght-normal.woff2` | 100–700 normal | `3a98eb4685d98ab59073f8b2f9995629e23f850f737144025b3ce491f20372d6` |
+| `Anuphan-Thai-Variable.woff2` | `anuphan-thai-wght-normal.woff2` | 100–700 normal | `8a03cb45df9decacc349c794b1d626363109d99affb74f698a27d019996c220f` |
+
+CSS variables: `--font-fraunces`, `--font-anuphan-latin`, `--font-anuphan-thai`. Each Anuphan file is its own
+family with the fontsource `unicode-range`; `app/globals.css` stacks Latin first, then Thai, as `--sans` and
+`--serif`. Fraunces covers Latin only, so Thai text in serif headings falls through to Anuphan.
+
+Licence: SIL Open Font License 1.1 for both families.
+
+- Fraunces: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces); full text in
+  [OFL-Fraunces.txt](OFL-Fraunces.txt).
+- Anuphan: Copyright 2019 The Anuphan Project Authors (github.com/cadsondemak/Anuphan); full text in
+  [OFL-Anuphan.txt](OFL-Anuphan.txt).
+
+Both licence files are the packages' own `LICENSE` files, unchanged. Keep them with the fonts.
+
+## Noto Thai fonts (kept, no longer loaded)
+
+The Noto files below were the showcase default; the Pathwise brand no longer loads them.
 
 The application loads these fonts through `next/font/local`; production builds
 and visitors do not request Google Fonts. Both WOFF2 files are lossless format
