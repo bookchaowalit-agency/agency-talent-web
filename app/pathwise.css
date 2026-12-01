@@ -129,3 +129,8 @@
 /* Motion waits for the pause control (components/motion-toggle.tsx sets data-motion-ready). */
 .p:not([data-motion-ready]) *,.p:not([data-motion-ready]) *::before,.p:not([data-motion-ready]) *::after{animation-play-state:paused!important}
 .p:not([data-motion-ready]) .pw-motion{visibility:hidden}
+/* Pointer parallax: components/pointer-parallax.tsx sets --mx/--my (-1..1) on the root. `translate` is a
+   separate property from `transform`, so the existing drift and scroll animations keep running. */
+.p .scene .lyr{translate:calc(var(--mx,0)*var(--depth,0px)*-1) calc(var(--my,0)*var(--depth,0px)*-.5);scale:1.04}
+.p .pl-sky{--depth:3px}.p .pl-h1{--depth:5px}.p .pl-h2{--depth:8px}.p .pl-h3{--depth:11px}.p .pl-h4{--depth:14px}
+@media (prefers-reduced-motion:reduce){.p .scene .lyr{translate:none;scale:none}}

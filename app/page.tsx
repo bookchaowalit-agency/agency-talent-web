@@ -1,4 +1,5 @@
 import { MotionToggle } from '@/components/motion-toggle';
+import { PointerParallax } from '@/components/pointer-parallax';
 import { PathwiseFooter, PathwiseHeader } from '@/components/pathwise-chrome';
 
 // Pathwise Talent home, ported from the approved canvas design (Pathwise-Home). Styles: app/pathwise.css.
@@ -108,6 +109,7 @@ export default function HomePage() {
             <p style={{ margin: 0, fontSize: 'clamp(17px,1.6cqi,21px)', color: '#4a3829', maxWidth: 560 }}>วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV</p>
             <a href="#pilot" className="btn btn-rust">ดูโครงการนำร่อง →</a>
             <MotionToggle />
+            <PointerParallax root=".p" />
           </div>
           <div className="tag" aria-hidden="true"><i />ตัวอย่าง: shortlist กำลังเดินทาง</div>
           <figure className="score">
