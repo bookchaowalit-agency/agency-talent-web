@@ -52,7 +52,9 @@ describe('home page', () => {
 
   it('renders a visible pause button for the looping animations (WCAG 2.2.2)', () => {
     const html = renderToString(<HomePage />);
-    expect(html).toMatch(/<button type="button" class="pw-motion" aria-pressed="false">/);
+    expect(html).toMatch(/<button type="button" class="pw-motion">/);
+    // The label names the action (pause or play), so the button must not also report a pressed state.
+    expect(html).not.toContain('aria-pressed');
     expect(text(html)).toContain('หยุดภาพเคลื่อนไหว');
   });
 
