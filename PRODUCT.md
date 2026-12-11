@@ -17,7 +17,7 @@ send anything.
 ## What works today
 
 1. Home page: promise, buyer, starting offer, scope (Specialist search, Executive search, Talent intelligence, Workforce signals), what must be built, and an honest readiness note
-   (`incubating` / P0, "กำลังเปิดรอบ validation").
+   (`incubating` / P0, "กำลังทดลองตลาด").
 2. Service page: search intent, a 4-step workflow, deliverables, evidence boundary and the readiness
    gate that must pass before any inquiry is accepted. It carries Service and BreadcrumbList JSON-LD.
 3. Search engines are kept out by default (`noindex, nofollow`, `Disallow: /`, empty sitemap). Indexing turns on only

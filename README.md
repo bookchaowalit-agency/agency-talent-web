@@ -6,7 +6,7 @@ testing only: one home page and one service page, built from data in `lib/`.
 - Visual world: Editorial talent dossier
 - Vercel project: `solo-agency-talent` (live: https://solo-agency-talent.vercel.app, Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/technical-recruitment-pilot/`
-- Commercial status: `incubating` / P0 (กำลังเปิดรอบ validation)
+- Commercial status: `incubating` / P0 (กำลังทดลองตลาด)
 - No database, authentication, API, payment, lead form or customer data.
 
 ## What it does not do
