@@ -168,11 +168,8 @@ export default function HomePage() {
             <h2>เราโฟกัสแคบ โดยตั้งใจ</h2>
             <p style={{ margin: 0, color: '#5a4636', maxWidth: 400 }}>เฉพาะ senior ในบริษัทซอฟต์แวร์และ AI แบบ B2B ที่การจ้างผิดคนแพงที่สุด</p>
           </div>
-          {/* The roles are readable at once in this list; the marquee below is decoration only. */}
+          {/* The roles appear once, as this list. A scrolling copy of the same names was removed: it repeated the list and cut words at the edge. */}
           <ul className="wrap pw-role-list">{roles.map((role) => <li key={role} lang="en">{role}</li>)}</ul>
-          <div className="roles" aria-hidden="true">
-            <div>{[...roles, ...roles].map((role, index) => <span key={index}>{role}</span>)}</div>
-          </div>
         </section>
 
         <section id="pilot" style={{ background: '#efe2d2' }}>

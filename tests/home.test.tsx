@@ -43,11 +43,12 @@ describe('home page', () => {
     expect(html).not.toMatch(/href="\/?#top">(?!<)/);
   });
 
-  it('lists the three roles as static text; the marquee is decoration only', () => {
+  it('lists the three roles once, as static text, with no scrolling copy', () => {
     const html = renderToString(<HomePage />);
     const list = html.match(/<ul class="wrap pw-role-list">([\s\S]*?)<\/ul>/)?.[1] ?? '';
     for (const role of ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer']) expect(list).toContain(`<li lang="en">${role}</li>`);
-    expect(html).toMatch(/<div class="roles" aria-hidden="true">/);
+    expect(html).not.toContain('class="roles"');
+    expect(html.match(/Senior Backend Engineer/g)).toHaveLength(1);
   });
 
   it('renders a visible pause button for the looping animations (WCAG 2.2.2)', () => {

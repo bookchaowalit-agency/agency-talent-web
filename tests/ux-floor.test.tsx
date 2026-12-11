@@ -53,8 +53,12 @@ describe('UX floor', () => {
     const css = readFileSync(join(process.cwd(), 'app', 'pathwise.css'), 'utf8');
     expect(css).toMatch(/@media \(prefers-reduced-motion:reduce\)\{\.p \*\{animation:none!important;transition:none!important\}/);
     expect(css).toContain('.p[data-motion="paused"] *,.p[data-motion="paused"] *::before,.p[data-motion="paused"] *::after{animation-play-state:paused!important}');
-    // The marquee wraps and drops its duplicate set when motion is off, so all three roles fit at 390px.
-    expect(css).toMatch(/prefers-reduced-motion:reduce\)\{[^@]*\.p \.roles div span:nth-child\(n\+4\)\{display:none\}/);
+  });
+
+  it('starts the scorecard inside the first 375x812 screen on phones', () => {
+    // Below 760px the scorecard sits 40px under the hero copy (not 300px), so the card is visible without scrolling.
+    const css = readFileSync(join(process.cwd(), 'app', 'pathwise.css'), 'utf8');
+    expect(css).toMatch(/@container \(max-width:760px\)\{[^@]*\.p \.score\{margin:40px auto 0\}/);
   });
 
   it('keeps Pathwise headings at or above the Thai heading leading floor', () => {

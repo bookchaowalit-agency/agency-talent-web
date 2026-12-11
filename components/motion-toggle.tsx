@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// WCAG 2.2.2 (Pause, Stop, Hide): the hero scene, scorecard, marquee and road loop for more than five seconds,
+// WCAG 2.2.2 (Pause, Stop, Hide): the hero scene, scorecard and road loop for more than five seconds,
 // so people can stop them. Sets data-motion="paused" on the page root (.p); app/pathwise.css pauses every
-// animation under it and shows the role list as plain wrapped text.
+// animation under it and stops the hero loops.
 export function MotionToggle() {
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);

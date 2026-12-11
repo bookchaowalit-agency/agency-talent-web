@@ -45,10 +45,6 @@
 @keyframes p-march{to{stroke-dashoffset:-44}}
 .p .stop{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
 .p .pin{width:72px;height:72px;border-radius:50%;background:#e9c46a;color:#2b1d14;display:grid;place-items:center;font-family:var(--serif);font-size:30px;font-weight:700;box-shadow:0 0 0 10px #2b1d14}
-.p .roles{white-space:nowrap;overflow:hidden;border-block:1px solid #e2d3c2;padding:26px 0}
-.p .roles div{display:inline-flex;gap:56px;animation:p-marq 40s linear infinite;font-family:var(--serif);font-size:clamp(34px,5cqi,70px);font-style:italic}
-.p .roles div span::after{content:"◦";margin-left:56px;color:#a2481f;font-style:normal}
-@keyframes p-marq{to{transform:translateX(-50%)}}
 
 .lyr{position:absolute;inset:0;will-change:transform}
 .lyr svg{width:100%;height:100%;display:block;overflow:visible}
@@ -80,7 +76,8 @@
 @keyframes p-walk{0%{offset-distance:0%;opacity:0}8%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
 /* Up to 1100px the scorecard leaves the hero corner and sits below the copy, so it never covers the pause button. */
 @container (max-width:1100px){.p .pw-hero{min-height:0;padding-bottom:48px}.p .score{position:relative;right:auto;bottom:auto;margin:300px auto 0}}
-@container (max-width:760px){.p .tag{display:none}.p .deck{transform:scale(.76)}.p .road svg{display:none}}
+/* Phones: the scorecard follows the hero copy closely, so it starts inside the first 812px screen (375x812). */
+@container (max-width:760px){.p .tag{display:none}.p .score{margin:40px auto 0}.p .deck{transform:scale(.76)}.p .road svg{display:none}}
 @media (prefers-reduced-motion:reduce){.p *{animation:none!important;transition:none!important}.p .line path{stroke-dashoffset:0}}
 
 /* Shared chrome (header and footer on every page), moved out of the design's inline styles. */
@@ -102,24 +99,15 @@
 /* Service pages line up with the Pathwise header and footer (1200px column, 24px gutter). */
 .pseo-main{width:min(100%,1200px);padding:0 24px 70px}
 
-/* Motion off (reduced motion, or the hero pause button): every loop stops, and the role marquee becomes a plain
-   wrapped list of the three roles (the duplicate set only exists for the loop). WCAG 2.2.2. */
+/* Motion off (reduced motion, or the hero pause button): every loop stops. WCAG 2.2.2. */
 .p[data-motion="paused"] *,.p[data-motion="paused"] *::before,.p[data-motion="paused"] *::after{animation-play-state:paused!important}
 .p .pw-motion{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #2b1d14;border-radius:999px;background:#fffaf4;color:#2b1d14;font:inherit;font-size:14px;cursor:pointer}
-.p .pw-motion span{font-size:11px}
+.p .pw-motion span{font-size:12px}
 @media (prefers-reduced-motion:reduce){
   .p .pw-motion{display:none}
-  .p .roles{white-space:normal}
-  .p .roles div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:0 24px}
-  .p .roles div span:nth-child(n+4){display:none}
-  .p .roles div span::after{content:none}
 }
-.p[data-motion="paused"] .roles{white-space:normal}
-.p[data-motion="paused"] .roles div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 40px;padding:0 24px;animation:none!important}
-.p[data-motion="paused"] .roles div span:nth-child(n+4){display:none}
-.p[data-motion="paused"] .roles div span::after{content:none}
 
-/* The three roles as a static list under the heading (the marquee is decoration only). */
+/* The three roles as a list under the heading (the only place they appear). */
 .p .pw-role-list{display:flex;flex-wrap:wrap;gap:10px;margin:0 auto 28px;list-style:none}
 .p .pw-role-list li{padding:6px 14px;border:1px solid #e2d3c2;border-radius:999px;background:#fffaf4;font-size:15px}
 .pseo-privacy h2{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,38px);line-height:var(--leading-thai-heading,1.35)}
