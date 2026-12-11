@@ -1,0 +1,25 @@
+/*
+ * Pathwise Talent visual world (sand paper / deep brown ink / rust accent / ochre highlight), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #f7efe6;
+  --color-surface: #efe2d2;
+  --color-fg: #2b1d14;
+  --color-fg-muted: #5a4636;
+  --color-accent: #a2481f;
+  --color-accent-fg: #f7efe6;
+  --color-border: #e2d3c2;
+  --color-focus: #a2481f;
+
+  /* Latin face first, Thai face second (each file covers one script). */
+  --font-sans: var(--font-anuphan-latin), var(--font-anuphan-thai), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), var(--font-anuphan-latin), var(--font-anuphan-thai), Georgia, serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to Anuphan
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-anuphan-thai);
+  /* Focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
+  --focus: #a2481f;
+  --accent-text: #7d3818;
+}

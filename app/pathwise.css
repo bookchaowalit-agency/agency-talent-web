@@ -10,7 +10,7 @@
 .p a{color:inherit}
 .p .serif{font-family:var(--serif)}
 .p .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.p h1{margin:0;font-family:var(--serif);font-size:clamp(44px,6.6cqi,96px);line-height:var(--leading-thai-heading,1.35);font-weight:700;letter-spacing:-.01em}
+.p h1{margin:0;font-family:var(--serif);font-size:clamp(44px,6.6cqi,96px);line-height:var(--leading-thai-heading,1.35);font-weight:700;letter-spacing:normal}
 .p h2{margin:0;font-family:var(--serif);font-size:clamp(32px,4.2cqi,58px);line-height:var(--leading-thai-heading,1.35);font-weight:700}
 .p .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;transition:transform .25s,box-shadow .25s}
 .p .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(43,29,20,.55)}

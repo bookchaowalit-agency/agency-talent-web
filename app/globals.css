@@ -1,27 +1,23 @@
+/* Visual world values live in app-theme.css under the design-floor token names. */
 :root {
-  /* Pathwise Talent palette: sand paper, deep brown ink, rust accent, ochre highlight. */
-  --bg: #f7efe6;
-  --ink: #2b1d14;
-  --muted: #5a4636;
-  --line: #e2d3c2;
-  --panel: #efe2d2;
-  --accent: #a2481f;
+  --bg: var(--color-bg);
+  --ink: var(--color-fg);
+  --muted: var(--color-fg-muted);
+  --line: var(--color-border);
+  --panel: var(--color-surface);
+  --accent: var(--color-accent);
   --ochre: #e9c46a;
   --inverse: #2b1d14;
   --inverse-ink: #f7efe6;
-  /* Latin face first, Thai face second (each file covers one script). */
-  --sans: var(--font-anuphan-latin), var(--font-anuphan-thai), system-ui, sans-serif;
-  --serif: var(--font-fraunces), var(--font-anuphan-latin), var(--font-anuphan-thai), Georgia, serif;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --sans: var(--font-sans);
+  --serif: var(--font-serif);
+  --mono: var(--font-mono);
   --display: var(--serif);
-  /* Focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
-  --focus: #a2481f;
-  --accent-text: #7d3818;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); line-height: var(--leading-thai); }
 ::selection { color: var(--inverse-ink); background: var(--accent); }
 a { color: inherit; }
 .skip-link { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 9px 12px; color: var(--inverse-ink); background: var(--inverse); transform: translateY(-160%); }
@@ -78,7 +74,7 @@ a { color: inherit; }
 .pseo-card-dark li { color: var(--inverse-ink); border-color: color-mix(in srgb, var(--inverse-ink) 35%, var(--inverse)); }
 .pseo-card li::before { margin-right: 10px; color: var(--accent); content: '↳'; }
 .pseo-readiness { display: grid; grid-template-columns: minmax(190px, .52fr) minmax(0, 1fr); gap: clamp(28px, 7vw, 118px); align-items: end; padding: 21px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.pseo-readiness > p { max-width: 720px; margin: 0; color: var(--muted); font-family: var(--display); font-size: clamp(20px, 2.5vw, 32px); line-height: 1.4; overflow-wrap: anywhere; }
+.pseo-readiness > p { max-width: 720px; margin: 0; color: var(--muted); font-family: var(--display); font-size: clamp(20px, 2.5vw, 32px); line-height: var(--leading-thai); overflow-wrap: anywhere; }
 .pseo-index-hero { padding: clamp(60px, 9vw, 120px) 0 70px; border-bottom: 1px solid var(--line); }
 .pseo-index-hero h1 { max-width: 770px; margin: 17px 0 0; font-family: var(--display); font-size: clamp(48px, 8vw, 110px); font-weight: 600; letter-spacing: -.07em; line-height: .95; }
 .pseo-index-hero > p { max-width: 680px; margin: 27px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
