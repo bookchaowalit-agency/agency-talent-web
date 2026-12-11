@@ -1,0 +1,10 @@
+{
+  "floor": "1.0.0",
+  "public": true,
+  "target": { "static": "out" },
+  "routes": ["/", "/services/", "/services/technical-recruitment-pilot/", "/privacy/", { "path": "/no-such-page/", "status": 404 }],
+  "widths": [320, 375, 390, 768, 1440],
+  "waivers": [
+    { "rule": "thai-font", "reason": "Pathwise brand face: Anuphan (self-hosted with next/font/local) draws the Thai, not Noto Sans/Serif Thai. Owner decides: switch to Noto or keep the brand face.", "expires": "2027-06-10" }
+  ]
+}
