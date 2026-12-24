@@ -16,6 +16,7 @@ describe('UX floor', () => {
     const pages = [renderToString(<Home />), renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }))];
     const form = 'href="https://crm.bookchaowalit.com/inquiry/talent"'; // owner approval 2026-12-25 (AGENTS.md)
     expect(pages.map((html) => html.split(form).length - 1)).toEqual([1, 0]);
+    expect(pages[0].slice(pages[0].lastIndexOf('<footer'))).not.toContain(form);
     for (const page of pages) {
       const html = page.replace(form, '');
       expect(html).not.toMatch(/href="https?:\/\//);
