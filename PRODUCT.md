@@ -30,6 +30,7 @@ send anything.
 - ไม่มี candidate data จริงใน public website หรือ fixture
 - ไม่อ้าง placement, hiring outcome หรือเครือข่ายผู้สมัครที่ยังไม่มีหลักฐาน
 - การตัดสินใจรับคนยังเป็นของ hiring manager
+- One link on the home page leads out to https://crm.bookchaowalit.com/inquiry/talent (owner approval 2026-12-25); this site itself has none of the following.
 - No lead form, inquiry intake, account, API, database, analytics identifier or client data.
 - No clients, case studies or results. The workflow and deliverables describe a planned scope, not delivered work.
 

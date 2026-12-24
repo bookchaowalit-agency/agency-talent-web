@@ -44,7 +44,7 @@ export const pseoService: PseoService = {
     "ไม่อ้าง placement, hiring outcome หรือเครือข่ายผู้สมัครที่ยังไม่มีหลักฐาน",
     "การตัดสินใจรับคนยังเป็นของ hiring manager"
   ],
-  "readiness": "ต้องมี talent owner, role brief, consent/retention boundary และ reviewer ก่อนเปิด inquiry",
+  "readiness": "ต้องมี talent owner, role brief, consent/retention boundary และ reviewer ก่อนเริ่มงาน",
   "agencySlug": "talent",
   "agencyName": "Pathwise Talent",
   "agencyThaiName": "Specialist technical search",

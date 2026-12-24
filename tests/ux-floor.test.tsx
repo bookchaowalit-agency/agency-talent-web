@@ -12,9 +12,12 @@ import { socialImage } from '@/lib/site-config';
 
 // 2026-11-18 review: Thai nav, honest next step for each readiness state; 2026-11-19: no sitewide cross-site footer links.
 describe('UX floor', () => {
-  it('links to no other site or brand from any page (standalone Pathwise Talent brand)', async () => {
+  it('links to no other site or brand (standalone Pathwise Talent brand), except the one intake form on the home page', async () => {
     const pages = [renderToString(<Home />), renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }))];
-    for (const html of pages) {
+    const form = 'href="https://crm.bookchaowalit.com/inquiry/talent"'; // owner approval 2026-12-25 (AGENTS.md)
+    expect(pages.map((html) => html.split(form).length - 1)).toEqual([1, 0]);
+    for (const page of pages) {
+      const html = page.replace(form, '');
       expect(html).not.toMatch(/href="https?:\/\//);
       expect(html).not.toMatch(/href="mailto:/);
       expect(html).not.toMatch(/Solo Empire|bookchaowalit/i);
@@ -34,9 +37,9 @@ describe('UX floor', () => {
     expect(service).toContain('href="/#approach"');
   });
 
-  it('keeps the service page honest about intake before the readiness gate opens', async () => {
+  it('says the service page itself has no form', async () => {
     const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
-    expect(service).toContain('no inquiry intake');
+    expect(service).toContain('no form on this site');
     if ((site.status as AgencyStatus) === 'locked') expect(service).toContain('future capability');
   });
 

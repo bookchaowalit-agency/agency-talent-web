@@ -17,7 +17,7 @@ describe('home page', () => {
     const html = renderToString(<HomePage />);
     expect(text(html)).toContain('Pathwise');
     expect(text(html)).toContain('หาคนที่ใช่');
-    for (const old of [/Solo Empire/i, /bookchaowalit/i, /agency hub/i]) expect(html).not.toMatch(old);
+    for (const old of [/Solo Empire/i, /bookchaowalit/i, /agency hub/i]) expect(html.replace('https://crm.bookchaowalit.com/inquiry/talent', '')).not.toMatch(old);
   });
 
   it('renders the approach, evidence pack, roles, pilot and contact sections', () => {
@@ -34,11 +34,13 @@ describe('home page', () => {
     expect(text(html)).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
   });
 
-  it('promises no call while intake is closed: every call to action leads to the pilot terms', () => {
+  it('takes companies only: one call to action leads to the intake form, the rest to the pilot terms', () => {
     const html = renderToString(<HomePage />);
-    expect(text(html)).toContain('ยังไม่รับคำขอหรือข้อมูลผู้สมัคร');
+    expect(text(html)).toContain('ยังไม่รับ CV หรือข้อมูลผู้สมัคร');
     expect(text(html)).not.toMatch(/คุยเรื่องตำแหน่ง|30 นาที|\[CONTACT EMAIL\]/);
-    for (const cta of html.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? []) expect(cta).toContain('href="#pilot"');
+    const ctas = html.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? [];
+    expect(ctas.filter((cta) => cta.includes('href="https://crm.bookchaowalit.com/inquiry/talent"'))).toHaveLength(1);
+    for (const cta of ctas) expect(cta).toMatch(/href="(#pilot|https:\/\/crm\.bookchaowalit\.com\/inquiry\/talent)"/);
     // No link that only jumps to the top of the page pretending to be a policy document.
     expect(html).not.toMatch(/href="\/?#top">(?!<)/);
   });
@@ -74,7 +76,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no inquiry intake');
+    expect(html).toContain('no form on this site');
     expect(html).not.toMatch(/<form/);
   });
 
