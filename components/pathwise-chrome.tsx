@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { pseoService } from '@/lib/pseo';
 
 // Header and footer shared by every page. On the home page the anchors point at its own sections; other pages
-// pass home="/" so the same links lead back to the home page sections. No links to other sites or brands.
+// pass home="/" so the same links lead back to the home page sections. No links to other sites or brands; the one mail link is for website feedback.
 // Candidate-data and terms links come back once those documents exist; none link to nowhere.
 type ChromeProps = Readonly<{ home?: '' | '/' }>;
 
@@ -40,6 +40,8 @@ export function PathwiseFooter() {
         <nav aria-label="ท้ายหน้า">
           <Link href={`/services/${pseoService.slug}`}>บริการ</Link>
           <Link href="/privacy">ความเป็นส่วนตัว</Link>
+          {/* For feedback about the website only: candidates and CVs are not accepted here. */}
+          <a href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a>
         </nav>
       </div>
     </footer>

@@ -17,8 +17,10 @@ describe('UX floor', () => {
     const form = 'href="https://crm.bookchaowalit.com/inquiry/talent"'; // owner approval 2026-12-25 (AGENTS.md)
     expect(pages.map((html) => html.split(form).length - 1)).toEqual([1, 0]);
     expect(pages[0].slice(pages[0].lastIndexOf('<footer'))).not.toContain(form);
+    const feedback = '<a href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a>';
     for (const page of pages) {
-      const html = page.replace(form, '');
+      expect(page.split(feedback)).toHaveLength(2);
+      const html = page.replace(form, '').replace(feedback, '');
       expect(html).not.toMatch(/href="https?:\/\//);
       expect(html).not.toMatch(/href="mailto:/);
       expect(html).not.toMatch(/Solo Empire|bookchaowalit/i);
@@ -40,8 +42,8 @@ describe('UX floor', () => {
 
   it('says the service page itself has no form', async () => {
     const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
-    expect(service).toContain('no form on this site');
-    if ((site.status as AgencyStatus) === 'locked') expect(service).toContain('future capability');
+    expect(service).toContain('หน้านี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูล');
+    if ((site.status as AgencyStatus) === 'locked') expect(service).toContain('ยังไม่เปิดให้บริการ');
   });
 
   it('loads Fraunces and Anuphan from local files only (no Google Fonts request)', () => {
