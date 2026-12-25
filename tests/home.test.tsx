@@ -17,13 +17,13 @@ describe('home page', () => {
     const html = renderToString(<HomePage />);
     expect(text(html)).toContain('Pathwise');
     expect(text(html)).toContain('หาคนที่ใช่');
-    for (const old of [/Solo Empire/i, /bookchaowalit/i, /agency hub/i]) expect(html).not.toMatch(old);
+    for (const old of [/Solo Empire/i, /bookchaowalit/i, /agency hub/i]) expect(html.replace('https://crm.bookchaowalit.com/inquiry/talent', '').replace('mailto:bookchaowalit.work@gmail.com', '')).not.toMatch(old);
   });
 
   it('renders the approach, evidence pack, roles, pilot and contact sections', () => {
     const html = renderToString(<HomePage />);
     for (const id of ['top', 'approach', 'roles', 'pilot', 'status', 'main-content']) expect(html).toContain(`id="${id}"`);
-    for (const copy of ['Scorecard ของตำแหน่ง', 'Shortlist 5–8 คน', 'Evidence pack', 'Senior Backend Engineer', 'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น']) expect(text(html)).toContain(copy);
+    for (const copy of ['Scorecard ของตำแหน่ง', 'Shortlist 5–8 คน', 'แฟ้มหลักฐาน', 'Senior Backend Engineer', 'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น']) expect(text(html)).toContain(copy);
   });
 
   it('labels the sample visuals as samples and keeps the owner placeholders', () => {
@@ -34,11 +34,13 @@ describe('home page', () => {
     expect(text(html)).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
   });
 
-  it('promises no call while intake is closed: every call to action leads to the pilot terms', () => {
+  it('takes companies only: one call to action leads to the intake form, the rest to the pilot terms', () => {
     const html = renderToString(<HomePage />);
-    expect(text(html)).toContain('ยังไม่รับคำขอหรือข้อมูลผู้สมัคร');
+    expect(text(html)).toContain('ยังไม่รับ CV หรือข้อมูลผู้สมัคร');
     expect(text(html)).not.toMatch(/คุยเรื่องตำแหน่ง|30 นาที|\[CONTACT EMAIL\]/);
-    for (const cta of html.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? []) expect(cta).toContain('href="#pilot"');
+    const ctas = html.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? [];
+    expect(ctas.filter((cta) => cta.includes('href="https://crm.bookchaowalit.com/inquiry/talent"'))).toHaveLength(1);
+    for (const cta of ctas) expect(cta).toMatch(/href="(#pilot|https:\/\/crm\.bookchaowalit\.com\/inquiry\/talent)"/);
     // No link that only jumps to the top of the page pretending to be a policy document.
     expect(html).not.toMatch(/href="\/?#top">(?!<)/);
   });
@@ -64,7 +66,9 @@ describe('home page', () => {
     // next/link adds the trailing slash (trailingSlash: true) only inside a Next build.
     expect(html.match(new RegExp(`href="/services/${pseoService.slug}/?"`, 'g'))).toHaveLength(1);
     expect(html).not.toMatch(/<form|<input|<textarea/);
-    expect(html).not.toMatch(/href="mailto:/);
+    // The only mail link is the footer link for website feedback.
+    expect(html.match(/href="mailto:/g)).toHaveLength(1);
+    expect(html).toContain('<a href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a></nav>');
   });
 });
 
@@ -74,7 +78,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no inquiry intake');
+    expect(html).toContain('หน้านี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูล');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -88,6 +92,7 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });
 
@@ -96,7 +101,9 @@ describe('privacy page', () => {
     const html = renderToString(<PrivacyPage />);
     const text = html.replace(/<[^>]*>/g, '');
     for (const copy of ['ไม่มีฟอร์ม', 'Sentry', 'header และ cookie', 'breadcrumbs', 'query string', 'sendDefaultPii']) expect(text).toContain(copy);
-    expect(html).not.toMatch(/<form|<input|href="mailto:|\[LEGAL ENTITY\]/);
+    // The shared footer carries the one website-feedback mail link; the notice itself adds no other.
+    expect(html.split('<a href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a>')).toHaveLength(2);
+    expect(html.replace('<a href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a>', '')).not.toMatch(/<form|<input|href="mailto:|\[LEGAL ENTITY\]/);
   });
 
   it('is linked from the footer of every page', () => {

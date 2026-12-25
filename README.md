@@ -12,6 +12,7 @@ testing only: one home page and one service page, built from data in `lib/`.
 ## What it does not do
 
 - A working page for specialist search — not a candidate database.
+- The home page links out to https://crm.bookchaowalit.com/inquiry/talent; nothing is collected here.
 - No inquiry intake, contact form, client records or case studies. Earlier freelance/client work is not counted as an
   agency customer here.
 - It is `noindex` with `Disallow: /` unless `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are both set

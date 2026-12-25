@@ -4,8 +4,8 @@ import { PathwiseFooter, PathwiseHeader } from '@/components/pathwise-chrome';
 
 // Pathwise Talent home, ported from the approved canvas design (Pathwise-Home). Styles: app/pathwise.css.
 // Public-safe: sample visuals are labelled ตัวอย่าง, no candidate data, no form, no lead collection.
-// Intake is closed until the readiness gate opens (lib/pseo.ts readiness), so no call to action promises a call:
-// they lead to the pilot terms. No placeholder text ships.
+// Companies can send a hiring problem through one link in #status (owner approval 2026-12-25, AGENTS.md): the form,
+// consent and data live in the CRM. Candidates' data is still not accepted. Other calls to action lead to the pilot terms.
 
 const ROAD = 'M560 820C600 740 760 720 780 660S920 600 1000 570 1070 540 1060 520';
 
@@ -79,7 +79,7 @@ const scoreRows = [
 const stops = [
   { title: 'Scorecard ของตำแหน่ง', text: 'นั่งคุยกับคนที่จะเป็นหัวหน้า แปลงความต้องการเป็นเกณฑ์ที่วัดได้' },
   { title: 'Shortlist 5–8 คน', text: 'ทุกคนยินยอมให้ส่งชื่อ และรู้รายละเอียดงานแล้ว' },
-  { title: 'Evidence pack', text: 'หลักฐานต่อคนเทียบ scorecard พร้อมคำถามสำหรับวันสัมภาษณ์' },
+  { title: 'แฟ้มหลักฐาน', text: 'หลักฐานต่อคนเทียบ scorecard พร้อมคำถามสำหรับวันสัมภาษณ์' },
 ] as const;
 
 const roles = ['Senior Backend Engineer', 'Data Engineer', 'AI / ML Engineer'] as const;
@@ -104,7 +104,7 @@ export default function HomePage() {
         <section id="top" className="pw-hero">
           <HeroScene />
           <div className="wrap pw-hero-copy">
-            <p className="serif" style={{ margin: 0, fontStyle: 'italic', fontSize: 20, color: '#7d3818' }}>Specialist technical search</p>
+            <p className="serif" style={{ margin: 0, fontStyle: 'italic', fontSize: 20, color: '#7d3818' }}>สรรหาวิศวกรเฉพาะทาง</p>
             <h1>หาคนที่ใช่<br />ก่อนตำแหน่งจะว่างนาน</h1>
             <p style={{ margin: 0, fontSize: 'clamp(17px,1.6cqi,21px)', color: '#4a3829', maxWidth: 560 }}>วิศวกร backend, data และ AI ระดับ senior ให้บริษัทซอฟต์แวร์ ทุกคนที่ส่งไปมีหลักฐานประกอบ ไม่ใช่แค่ CV</p>
             <a href="#pilot" className="btn btn-rust">ดูโครงการนำร่อง →</a>
@@ -114,7 +114,7 @@ export default function HomePage() {
           <div className="tag" aria-hidden="true"><i />ตัวอย่าง: shortlist กำลังเดินทาง</div>
           <figure className="score">
             <figcaption style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 6 }}>
-              <span className="serif" style={{ fontSize: 19, fontWeight: 700 }}>Role scorecard</span>
+              <span className="serif" style={{ fontSize: 19, fontWeight: 700 }}>เกณฑ์ของตำแหน่ง</span>
               <span style={{ fontSize: 12, background: '#e9c46a', padding: '2px 8px', borderRadius: 4 }}>ตัวอย่าง</span>
             </figcaption>
             <p style={{ margin: '0 0 12px', fontSize: 14, color: '#5a4636' }}>Senior Backend · ทีม payments</p>
@@ -150,7 +150,7 @@ export default function HomePage() {
 
         <section className="wrap" style={{ ...twoCol, paddingTop: 104, paddingBottom: 88, gap: 48 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#7d3818' }}>Evidence pack</p>
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#7d3818' }}>แฟ้มหลักฐาน</p>
             <h2>ไม่ใช่กองเรซูเม่<br />แต่เป็นหลักฐาน</h2>
             <p style={{ margin: 0, color: '#5a4636' }}>ผู้สมัครแต่ละคนมาพร้อมหน้าสรุปเทียบกับเกณฑ์ที่คุณตั้ง ส่วนที่ยังไม่แน่ใจ เราเขียนบอกตรง ๆ พร้อมคำถามให้ถามต่อ</p>
             <p style={{ margin: 0, fontSize: 14, color: '#7a6452' }}>ภาพประกอบเป็นตัวอย่าง ไม่ใช่ข้อมูลผู้สมัครจริง</p>
@@ -173,7 +173,7 @@ export default function HomePage() {
         </section>
 
         <section id="pilot" style={{ background: '#efe2d2' }}>
-          <p className="wrap" style={{ margin: 0, paddingTop: 40, fontWeight: 700, color: '#7d3818' }}>สถานะ: โครงการนำร่องกำลังเตรียมเปิด ยังไม่รับคำขอหรือข้อมูลผู้สมัคร</p>
+          <p className="wrap" style={{ margin: '0 auto', paddingTop: 40, fontWeight: 700, color: '#7d3818' }}>สถานะ: เปิดรับโจทย์จากบริษัทแล้ว ยังไม่รับ CV หรือข้อมูลผู้สมัคร</p>
           <div className="wrap" style={{ ...twoCol, paddingTop: 48, paddingBottom: 88, gap: 40 }}>
             <blockquote className="serif" style={{ margin: 0, fontSize: 'clamp(28px,3.4cqi,44px)', lineHeight: 1.35, fontStyle: 'italic' }}>“พูดตรง ๆ Pathwise ยังใหม่ สิ่งที่เราเสนอคือขอบเขตชัด เกณฑ์ชัด และรายงานผลแบบเปิดเผยทุกสัปดาห์”</blockquote>
             <ul style={{ margin: 0, padding: 28, listStyle: 'none', background: '#fffaf4', borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -185,8 +185,8 @@ export default function HomePage() {
         <section id="status" className="wrap" style={{ paddingTop: 110, paddingBottom: 110, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
           <svg width="120" height="40" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30C30 30 30 10 60 10S90 30 116 30" fill="none" stroke="#a2481f" strokeWidth="2.5" strokeLinecap="round" /><circle cx="116" cy="30" r="5" fill="#2b1d14" /></svg>
           <h2 style={{ fontSize: 'clamp(36px,5.2cqi,72px)', maxWidth: 820 }}>ตำแหน่งไหนที่ว่างนานเกินไปแล้ว?</h2>
-          <p style={{ margin: 0, color: '#5a4636', maxWidth: 560 }}>โครงการนำร่องกำลังเตรียมเปิด ตอนนี้ยังไม่รับคำขอหรือข้อมูลผู้สมัคร ระหว่างนี้ดูขอบเขตและเงื่อนไขของโครงการนำร่องได้ก่อน</p>
-          <a href="#pilot" className="btn btn-rust">ดูโครงการนำร่อง</a>
+          <p style={{ margin: 0, color: '#5a4636', maxWidth: 560 }}>เล่าโจทย์การหาคนของบริษัทคุณให้ทีมอ่านก่อนได้ เราไม่รับ CV หรือข้อมูลผู้สมัคร และการส่งโจทย์ยังไม่ใช่การจ้างงาน</p>
+          <a href="https://crm.bookchaowalit.com/inquiry/talent" className="btn btn-rust">ส่งโจทย์หาคนของบริษัท</a>
         </section>
       </main>
 

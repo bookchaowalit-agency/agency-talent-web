@@ -21,33 +21,33 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "technical-recruitment-pilot",
-  "name": "Specialist technical search pilot",
-  "title": "Technical Recruitment สำหรับทีมที่ต้องการคนสำคัญ",
-  "description": "เริ่มจาก role scorecard และ evidence pack เพื่อให้การคัดเลือก senior technical talent ตรวจสอบได้",
+  "name": "โครงการนำร่องสรรหาวิศวกรเฉพาะทาง",
+  "title": "สรรหาวิศวกร senior สำหรับตำแหน่งที่พลาดไม่ได้",
+  "description": "เริ่มจากเกณฑ์ของตำแหน่งและแฟ้มหลักฐาน ให้ตรวจสอบได้ว่าเลือกคนจากอะไร",
   "intent": "ต้องการหาคน backend, data หรือ AI ที่ตรงกับงานจริง โดยไม่ตัดสินจาก CV เพียงอย่างเดียว",
   "buyer": "CEO, CHRO และ hiring manager",
-  "context": "เริ่มจาก search pilot หนึ่งตำแหน่งที่มี scorecard, consent และ hiring owner ชัดเจน ไม่ใช่ marketplace หรือฐานข้อมูลผู้สมัคร",
+  "context": "เริ่มจากตำแหน่งเดียว ที่เกณฑ์ชัด ผู้สมัครยินยอม และรู้ว่าใครตัดสินใจจ้าง ไม่ใช่ตลาดหางานหรือฐานข้อมูลผู้สมัคร",
   "workflow": [
-    "กำหนด role scorecard, must-have และ evidence ที่ยอมรับได้",
-    "เก็บข้อมูลผู้สมัครเท่าที่ได้รับ consent และตรวจความครบของหลักฐาน",
-    "ทำ shortlist 5–8 รายพร้อม gap และคำถามสำหรับ interview",
-    "ส่ง evidence pack ให้ hiring manager ตัดสินใจและบันทึก feedback"
+    "กำหนดเกณฑ์ของตำแหน่ง ข้อที่ต้องมี และหลักฐานที่ยอมรับ",
+    "เก็บข้อมูลผู้สมัครเท่าที่เจ้าตัวยินยอม และตรวจว่าหลักฐานครบ",
+    "ทำรายชื่อ 5–8 คน พร้อมจุดที่ยังขาดและคำถามสำหรับสัมภาษณ์",
+    "ส่งแฟ้มหลักฐานให้หัวหน้างานตัดสินใจ แล้วบันทึกความเห็น"
   ],
   "deliverables": [
-    "role scorecard และ candidate evidence template",
-    "consented shortlist พร้อมเหตุผลที่ตรวจได้",
-    "interview handoff และ open-question register",
-    "consent, retention และ reviewer checklist"
+    "เกณฑ์ของตำแหน่งและแบบบันทึกหลักฐานผู้สมัคร",
+    "รายชื่อผู้สมัครที่ยินยอมแล้ว พร้อมเหตุผลที่ตรวจได้",
+    "เอกสารส่งต่อวันสัมภาษณ์และคำถามที่ยังค้าง",
+    "รายการตรวจเรื่องความยินยอม ระยะเวลาเก็บข้อมูล และคนตรวจทาน"
   ],
   "evidence": [
-    "ไม่มี candidate data จริงใน public website หรือ fixture",
-    "ไม่อ้าง placement, hiring outcome หรือเครือข่ายผู้สมัครที่ยังไม่มีหลักฐาน",
-    "การตัดสินใจรับคนยังเป็นของ hiring manager"
+    "เว็บนี้ไม่มีข้อมูลผู้สมัครจริง",
+    "ไม่อ้างการจ้างสำเร็จ ผลการจ้าง หรือเครือข่ายผู้สมัครที่ยังไม่มีหลักฐาน",
+    "การตัดสินใจรับคนยังเป็นของหัวหน้างาน"
   ],
-  "readiness": "ต้องมี talent owner, role brief, consent/retention boundary และ reviewer ก่อนเปิด inquiry",
+  "readiness": "ต้องมีคนรับผิดชอบงานสรรหา รายละเอียดตำแหน่ง ขอบเขตความยินยอมและการเก็บข้อมูล และคนตรวจทานก่อนเริ่มงาน",
   "agencySlug": "talent",
   "agencyName": "Pathwise Talent",
-  "agencyThaiName": "Specialist technical search",
+  "agencyThaiName": "สรรหาวิศวกรเฉพาะทาง",
   "agencyStatus": "incubating",
   "agencyStage": "P0"
 };

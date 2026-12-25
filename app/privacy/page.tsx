@@ -10,9 +10,10 @@ export default function PrivacyPage() {
       <PseoHeader />
       <main id="main-content" className="pseo-main">
         <section className="pseo-index-hero">
-          <p className="pseo-eyebrow">PRIVACY</p>
+          
           <h1>ความเป็นส่วนตัว</h1>
           <p>เว็บนี้เป็นหน้าเว็บแบบ static สำหรับแนะนำ Pathwise Talent ไม่มีฟอร์ม ไม่มีบัญชีผู้ใช้ และไม่เก็บข้อมูลผู้สมัคร ข้อมูลติดต่อ หรือข้อมูลอื่นที่คุณพิมพ์</p>
+          <p>ปุ่มส่งโจทย์หาคนในหน้าแรกพาไปยังฟอร์มของระบบรับเรื่องที่อยู่นอกเว็บนี้ ฟอร์มนั้นมีประกาศความเป็นส่วนตัวของตัวเองให้อ่านก่อนส่ง</p>
         </section>
         <section className="pseo-section pseo-privacy" aria-labelledby="errors-title">
           <h2 id="errors-title">รายงานข้อผิดพลาด (error reporting)</h2>
