@@ -48,6 +48,6 @@ export function PseoLandingPage({ service = pseoService }: { service?: PseoServi
     <section className="pseo-section" aria-labelledby="workflow-title"><div className="pseo-section-heading"><div><h2 id="workflow-title">เริ่มอย่างไร</h2></div><p>แผนคือเริ่มจากงานเล็กเรื่องเดียวที่ตรวจรับได้ แล้วค่อยตัดสินใจว่าจะทำต่อไหม</p></div><ol className="pseo-steps">{service.workflow.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span><p>{step}</p></li>)}</ol></section>
     <section className="pseo-section pseo-grid" aria-label="สิ่งที่จะได้และข้อจำกัด"><article className="pseo-card pseo-card-dark"><h2>สิ่งที่จะได้</h2><ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></article><article className="pseo-card"><h2>ข้อจำกัดที่ควรรู้</h2><ul>{service.evidence.map((item) => <li key={item}>{item}</li>)}</ul></article></section>
     <section id="readiness" className="pseo-section pseo-readiness" aria-labelledby="readiness-title"><div><h2 id="readiness-title">ก่อนเริ่มงานจริง</h2></div><p>{service.readiness}</p></section>
-    <p className="pseo-footer"><span>{site.name}</span><span>{readiness.label} · หน้านี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูล</span></p>
+    <p className="pseo-footer"><span>{site.name}</span><span>{readiness.label} · หน้านี้ไม่มีแบบฟอร์ม และไม่เก็บข้อมูลที่คุณพิมพ์ · อาจส่งรายงานข้อผิดพลาดทางเทคนิคตามประกาศความเป็นส่วนตัว</span></p>
   </main><PseoFooter /></div>;
 }
