@@ -41,7 +41,7 @@ describe('UX floor', () => {
   it('says the service page itself has no form', async () => {
     const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
     expect(service).toContain('หน้านี้ไม่มีแบบฟอร์ม และไม่เก็บข้อมูลที่คุณพิมพ์ · อาจส่งรายงานข้อผิดพลาดทางเทคนิคตามประกาศความเป็นส่วนตัว');
-    if ((site.status as AgencyStatus) === 'locked') expect(service).toContain('ยังไม่เปิดให้บริการ');
+    if ((site.status as AgencyStatus) === 'locked') expect(service).toContain('ยังไม่เปิดให้บริการ (แผนในอนาคต)');
   });
 
   it('loads Fraunces and Anuphan from local files only (no Google Fonts request)', () => {
