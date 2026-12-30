@@ -23,7 +23,7 @@ describe('home page', () => {
   it('renders the approach, evidence pack, roles, pilot and contact sections', () => {
     const html = renderToString(<HomePage />);
     for (const id of ['top', 'approach', 'roles', 'pilot', 'status', 'main-content']) expect(html).toContain(`id="${id}"`);
-    for (const copy of ['Scorecard ของตำแหน่ง', 'Shortlist 5–8 คน', 'Evidence pack', 'Senior Backend Engineer', 'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น']) expect(text(html)).toContain(copy);
+    for (const copy of ['Scorecard ของตำแหน่ง', 'Shortlist 5–8 คน', 'แฟ้มหลักฐาน', 'Senior Backend Engineer', 'ใช้ข้อมูลผู้สมัครตามที่เจ้าตัวยินยอมเท่านั้น']) expect(text(html)).toContain(copy);
   });
 
   it('labels the sample visuals as samples and keeps the owner placeholders', () => {
@@ -76,7 +76,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no form on this site');
+    expect(html).toContain('หน้านี้ไม่มีแบบฟอร์ม และไม่เก็บข้อมูลที่คุณพิมพ์ · อาจส่งรายงานข้อผิดพลาดทางเทคนิคตามประกาศความเป็นส่วนตัว');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -90,6 +90,7 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />).match(/<main[\s\S]*<\/main>/)?.[0]).toContain('href="/"');
   });
 });
 
